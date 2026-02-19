@@ -30,10 +30,10 @@ services:
       - db:database
     environment:
         ETHEREUM_JSONRPC_VARIANT: 'anvil'
-        ETHEREUM_JSONRPC_WS_URL: ws://host.docker.internal:8545/
+        ETHEREUM_JSONRPC_WS_URL: ws://testnet.qutblockchain.club/
         INDEXER_DISABLE_INTERNAL_TRANSACTIONS_FETCHER: 'true'
         INDEXER_DISABLE_PENDING_TRANSACTIONS_FETCHER: 'true'
-        CHAIN_ID: '31337'
+        CHAIN_ID: '452'
 
   visualizer:
     extends:
@@ -52,8 +52,8 @@ services:
       file: ./services/frontend.yml
       service: frontend
     environment:
-      NEXT_PUBLIC_NETWORK_ID: '31337'
-      NEXT_PUBLIC_NETWORK_RPC_URL: http://host.docker.internal:8545/
+      NEXT_PUBLIC_NETWORK_ID: '452'
+      NEXT_PUBLIC_NETWORK_RPC_URL: https://testnet.qutblockchain.club/
 
   stats-db-init:
     extends:
